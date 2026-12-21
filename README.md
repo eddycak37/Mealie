@@ -6,6 +6,10 @@ This repository documents my Mealie installation and the choices behind it. I ai
 
 Mealie is installed at `http://<your-mealie-host>:9925`. I completed the initial setup: the SQLite database was initialized, migrations ran, the container started, and the initial settings were completed. I have not verified the service's current health, so this is not a claim that it is healthy right now.
 
+## iPad access
+
+The iPad Air (5th generation) uses the Mealie Recipes app by Michael Haiszan. Set the app's server address to `http://100.115.208.74:9925`. This is the Tailscale endpoint; connect the iPad to Tailscale before using Mealie remotely.
+
 The Compose file is `/opt/docker/compose/mealie/docker-compose.yml`. It keeps Mealie's application data in `/opt/docker/config/mealie`, separate from the recipe documents served by Copyparty below.
 
 Before using the file, replace `<your-mealie-host>` in both URLs with the hostname or address kept in your private inventory; do not publish the real LAN endpoint in this README.
