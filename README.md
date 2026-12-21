@@ -4,9 +4,11 @@ This repository documents my Mealie installation and the choices behind it. I ai
 
 ## Current installation
 
-Mealie is installed at [http://192.168.0.192:9925](http://192.168.0.192:9925). I completed the initial setup: the SQLite database was initialized, migrations ran, the container started, and the initial settings were completed. I have not verified the service's current health, so this is not a claim that it is healthy right now.
+Mealie is installed at `http://<your-mealie-host>:9925`. I completed the initial setup: the SQLite database was initialized, migrations ran, the container started, and the initial settings were completed. I have not verified the service's current health, so this is not a claim that it is healthy right now.
 
 The Compose file is `/opt/docker/compose/mealie/docker-compose.yml`. It keeps Mealie's application data in `/opt/docker/config/mealie`, separate from the recipe documents served by Copyparty below.
+
+Before using the file, replace `<your-mealie-host>` in both URLs with the hostname or address kept in your private inventory; do not publish the real LAN endpoint in this README.
 
 ## Docker Compose configuration
 
@@ -35,7 +37,7 @@ services:
       PUID: 1000
       PGID: 1000
       TZ: America/Montreal
-      BASE_URL: http://192.168.0.192:9925
+      BASE_URL: "http://<your-mealie-host>:9925"
       DEFAULT_GROUP: Home
       DEFAULT_HOUSEHOLD: Family
 ```
